@@ -34,9 +34,7 @@ final-diciembre-2026/
 │       └── Main.cpp            # Punto de entrada y menú interactivo de consola
 ├── diagramas/
 │   └── qbigotec.drawio         # Diagrama de clases y modelado UML (Draw.io)
-├── defensa.md                  # Guía y puntos clave para la defensa oral
-├── teoria.md                   # Desarrollo de los fundamentos teóricos de la materia
-└── README.md                   # Documentación general del repositorio
+├── README.md                   # Documentación general del repositorio
 ```
 
 
