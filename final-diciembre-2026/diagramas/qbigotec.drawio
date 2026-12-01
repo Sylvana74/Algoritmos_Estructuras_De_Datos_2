@@ -1,0 +1,176 @@
+<mxfile host="65bd71144e">
+    <diagram name="Diagrama de clases" id="hoja1">
+        <mxGraphModel dx="1935" dy="386" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="1000" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="n3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;fontSize=11;fillColor=#ffffff;strokeColor=#2c5282;" value="&lt;div style=&quot;text-align:center&quot;&gt;&amp;laquo;presentacion&amp;raquo;&lt;br&gt;&lt;b&gt;MenuConsola&lt;/b&gt;&lt;/div&gt;&lt;hr&gt;- gestor: GestorAlquileres&amp;amp;&lt;br&gt;- canales: vector&amp;lt;IMensaje*&amp;gt;&lt;hr&gt;+ MenuConsola(gestor: GestorAlquileres&amp;amp;, canales: vector&amp;lt;IMensaje*&amp;gt;)&lt;br&gt;+ ejecutar(): void&lt;br&gt;- leerPalabra(pregunta: string): string&lt;br&gt;- leerNumero(pregunta: string): int&lt;br&gt;- cargarCliente(): void&lt;br&gt;- cargarCubiculo(): void&lt;br&gt;- cargarAlquiler(): void&lt;br&gt;- mostrarAlquileres(): void&lt;br&gt;- mostrarCubiculos(): void&lt;br&gt;- avisarVencimientos(): void" vertex="1">
+                    <mxGeometry height="280" width="330" x="40" y="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="n4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;fontSize=11;fillColor=#ffffff;strokeColor=#2c5282;" value="&lt;div style=&quot;text-align:center&quot;&gt;&amp;laquo;controlador&amp;raquo;&lt;br&gt;&lt;b&gt;GestorAlquileres&lt;/b&gt;&lt;/div&gt;&lt;hr&gt;- clientes: map&amp;lt;int, shared_ptr&amp;lt;Cliente&amp;gt;&amp;gt;&lt;br&gt;- cubiculos: map&amp;lt;int, shared_ptr&amp;lt;Cubiculo&amp;gt;&amp;gt;&lt;br&gt;- alquileres: vector&amp;lt;Alquiler&amp;gt;&lt;br&gt;- ultimoCliente: int&lt;br&gt;- ultimoCubiculo: int&lt;br&gt;- ultimoAlquiler: int&lt;hr&gt;+ GestorAlquileres()&lt;br&gt;+ altaCliente(nombre: string, telefono: string): int&lt;br&gt;+ altaCubiculo(tipo: string): int&lt;br&gt;+ altaAlquiler(codigoCliente: int, codigosCubiculos: vector&amp;lt;int&amp;gt;, dias: int, canal: IMensaje&amp;amp;): int&lt;br&gt;+ avisarVencimientos(): int&lt;br&gt;+ getClientes(), getCubiculos(), getAlquileres()" vertex="1">
+                    <mxGeometry height="270" width="470" x="440" y="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="n5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;fontSize=11;fillColor=#ffffff;strokeColor=#2c5282;" value="&lt;div style=&quot;text-align:center&quot;&gt;&lt;b&gt;Cliente&lt;/b&gt;&lt;/div&gt;&lt;hr&gt;- codigo: int&lt;br&gt;- nombre: string&lt;br&gt;- telefono: string&lt;hr&gt;+ Cliente(codigo: int, nombre: string, telefono: string)&lt;br&gt;+ getCodigo(): int&lt;br&gt;+ getNombre(): string&lt;br&gt;+ getTelefono(): string" vertex="1">
+                    <mxGeometry height="170" width="280" x="20" y="390" as="geometry"/>
+                </mxCell>
+                <mxCell id="n6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;fontSize=11;fillColor=#ffffff;strokeColor=#2c5282;" value="&lt;div style=&quot;text-align:center&quot;&gt;&lt;b&gt;Alquiler&lt;/b&gt;&lt;/div&gt;&lt;hr&gt;- numero: int&lt;br&gt;- cliente: shared_ptr&amp;lt;Cliente&amp;gt;&lt;br&gt;- cubiculos: vector&amp;lt;shared_ptr&amp;lt;Cubiculo&amp;gt;&amp;gt;&lt;br&gt;- dias: int&lt;br&gt;- canal: IMensaje&amp;amp;&lt;hr&gt;+ Alquiler(numero: int, cliente: shared_ptr&amp;lt;Cliente&amp;gt;, dias: int, canal: IMensaje&amp;amp;)&lt;br&gt;+ agregarCubiculo(cubiculo: shared_ptr&amp;lt;Cubiculo&amp;gt;): bool&lt;br&gt;+ avisarVencimiento(): void&lt;br&gt;+ getNumero(): int&lt;br&gt;+ getDias(): int&lt;br&gt;+ getCliente(): shared_ptr&amp;lt;Cliente&amp;gt;&lt;br&gt;+ getCubiculos(): vector&amp;lt;shared_ptr&amp;lt;Cubiculo&amp;gt;&amp;gt;" vertex="1">
+                    <mxGeometry height="250" width="420" x="350" y="390" as="geometry"/>
+                </mxCell>
+                <mxCell id="n7" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;fontSize=11;fillColor=#ffffff;strokeColor=#2c5282;" value="&lt;div style=&quot;text-align:center&quot;&gt;&lt;b&gt;Cubiculo&lt;/b&gt;&lt;/div&gt;&lt;hr&gt;- codigo: int&lt;br&gt;- tipo: string&lt;br&gt;- estado: EstadoCubiculo&lt;hr&gt;+ Cubiculo(codigo: int, tipo: string)&lt;br&gt;+ getCodigo(): int&lt;br&gt;+ getTipo(): string&lt;br&gt;+ getEstado(): EstadoCubiculo&lt;br&gt;+ estaDisponible(): bool&lt;br&gt;+ reservar(): bool" vertex="1">
+                    <mxGeometry height="200" width="250" x="820" y="390" as="geometry"/>
+                </mxCell>
+                <mxCell id="n8" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;fontSize=11;fillColor=#ffffff;strokeColor=#2c5282;" value="&lt;div style=&quot;text-align:center&quot;&gt;&amp;laquo;enumeration&amp;raquo;&lt;br&gt;&lt;b&gt;EstadoCubiculo&lt;/b&gt;&lt;/div&gt;&lt;hr&gt;DISPONIBLE&lt;br&gt;RESERVADO" vertex="1">
+                    <mxGeometry height="90" width="160" x="1110" y="410" as="geometry"/>
+                </mxCell>
+                <mxCell id="n9" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;fontSize=11;fillColor=#ffffff;strokeColor=#2c5282;" value="&lt;div style=&quot;text-align:center&quot;&gt;&amp;laquo;interface&amp;raquo;&lt;br&gt;&lt;b&gt;&lt;i&gt;IMensaje&lt;/i&gt;&lt;/b&gt;&lt;/div&gt;&lt;hr&gt;&amp;nbsp;&lt;hr&gt;+ mensaje(destino: string, nombre: string, dias: int): void {abstracto}&lt;br&gt;+ ~IMensaje() {virtual}" vertex="1">
+                    <mxGeometry height="90" width="380" x="370" y="710" as="geometry"/>
+                </mxCell>
+                <mxCell id="n10" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;fontSize=11;fillColor=#ffffff;strokeColor=#2c5282;" value="&lt;div style=&quot;text-align:center&quot;&gt;&amp;laquo;mock&amp;raquo;&lt;br&gt;&lt;b&gt;MockWhatsApp&lt;/b&gt;&lt;/div&gt;&lt;hr&gt;&amp;nbsp;&lt;hr&gt;+ mensaje(destino, nombre, dias): void" vertex="1">
+                    <mxGeometry height="85" width="280" x="90" y="880" as="geometry"/>
+                </mxCell>
+                <mxCell id="n11" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;fontSize=11;fillColor=#ffffff;strokeColor=#2c5282;" value="&lt;div style=&quot;text-align:center&quot;&gt;&amp;laquo;mock&amp;raquo;&lt;br&gt;&lt;b&gt;MockFacebook&lt;/b&gt;&lt;/div&gt;&lt;hr&gt;&amp;nbsp;&lt;hr&gt;+ mensaje(destino, nombre, dias): void" vertex="1">
+                    <mxGeometry height="85" width="280" x="420" y="880" as="geometry"/>
+                </mxCell>
+                <mxCell id="n12" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;fontSize=11;fillColor=#ffffff;strokeColor=#2c5282;" value="&lt;div style=&quot;text-align:center&quot;&gt;&amp;laquo;mock&amp;raquo;&lt;br&gt;&lt;b&gt;MockInstagram&lt;/b&gt;&lt;/div&gt;&lt;hr&gt;&amp;nbsp;&lt;hr&gt;+ mensaje(destino, nombre, dias): void" vertex="1">
+                    <mxGeometry height="85" width="280" x="750" y="880" as="geometry"/>
+                </mxCell>
+                <mxCell id="n13" edge="1" parent="1" source="n3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;fontColor=#9b2c2c;endArrow=open;endFill=0;" target="n4" value="gestor  1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="n14" edge="1" parent="1" source="n3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;fontColor=#9b2c2c;endArrow=open;endFill=0;exitX=0;exitY=0.85;entryX=0;entryY=0.5;" target="n9" value="canales  3">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="10" y="270"/>
+                            <mxPoint x="10" y="755"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="n15" edge="1" parent="1" source="n4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;fontColor=#9b2c2c;startArrow=diamondThin;startFill=1;startSize=14;endArrow=none;exitX=0.3;exitY=1;entryX=0.7;entryY=0;" target="n6" value="1 ◆— 0..*">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="n16" edge="1" parent="1" source="n4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;fontColor=#9b2c2c;startArrow=diamondThin;startFill=0;startSize=14;endArrow=none;exitX=0.08;exitY=1;entryX=0.5;entryY=0;" target="n5" value="1 ◇— 0..*">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="n17" edge="1" parent="1" source="n4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;fontColor=#9b2c2c;startArrow=diamondThin;startFill=0;startSize=14;endArrow=none;exitX=0.9;exitY=1;entryX=0.5;entryY=0;" target="n7" value="1 ◇— 0..*">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="n18" edge="1" parent="1" source="n6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;fontColor=#9b2c2c;startArrow=diamondThin;startFill=0;startSize=14;endArrow=none;exitX=0;exitY=0.3;entryX=1;entryY=0.3;" target="n5" value="0..* ◇— 1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="n19" edge="1" parent="1" source="n6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;fontColor=#9b2c2c;startArrow=diamondThin;startFill=0;startSize=14;endArrow=none;exitX=1;exitY=0.3;entryX=0;entryY=0.3;" target="n7" value="0..* ◇— 1..*">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="n20" edge="1" parent="1" source="n7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;fontColor=#9b2c2c;endArrow=open;endFill=0;exitX=1;exitY=0.3;entryX=0;entryY=0.4;" target="n8" value="estado">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="n21" edge="1" parent="1" source="n6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;fontColor=#9b2c2c;endArrow=open;endFill=0;" target="n9" value="canal  0..* → 1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="n22" edge="1" parent="1" source="n10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;fontColor=#9b2c2c;endArrow=block;endFill=0;endSize=14;dashed=1;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" target="n9" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="n23" edge="1" parent="1" source="n11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;fontColor=#9b2c2c;endArrow=block;endFill=0;endSize=14;dashed=1;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" target="n9" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="n24" edge="1" parent="1" source="n12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;fontColor=#9b2c2c;endArrow=block;endFill=0;endSize=14;dashed=1;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" target="n9" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram name="Secuencia - Avisar vencimiento" id="hoja2">
+        <mxGraphModel dx="1131" dy="663" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="1000" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="n3" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fontSize=11;fontStyle=1;participant=umlActor;verticalAlign=top;spacingTop=36;" value="Operador" vertex="1">
+                    <mxGeometry height="520" width="100" x="40" y="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="n4" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fontSize=11;fontStyle=1;" value=":MenuConsola" vertex="1">
+                    <mxGeometry height="520" width="150" x="190" y="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="n5" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fontSize=11;fontStyle=1;" value=":GestorAlquileres" vertex="1">
+                    <mxGeometry height="520" width="160" x="380" y="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="n6" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fontSize=11;fontStyle=1;" value="alquiler:Alquiler" vertex="1">
+                    <mxGeometry height="520" width="150" x="570" y="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="n7" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fontSize=11;fontStyle=1;" value="cliente:Cliente" vertex="1">
+                    <mxGeometry height="520" width="140" x="760" y="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="n8" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fontSize=11;fontStyle=1;" value="canal:IMensaje" vertex="1">
+                    <mxGeometry height="520" width="150" x="950" y="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="n9" edge="1" parent="1" style="html=1;verticalAlign=bottom;fontSize=10;endArrow=block;endFill=1;" value="1: opcion 6">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="90" y="120" as="sourcePoint"/>
+                        <mxPoint x="265" y="120" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="n10" edge="1" parent="1" style="html=1;verticalAlign=bottom;fontSize=10;endArrow=block;endFill=1;" value="2: avisarVencimientos()">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="265" y="150" as="sourcePoint"/>
+                        <mxPoint x="460" y="150" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="n11" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;width=50;height=20;fontSize=10;fontStyle=1;" value="loop" vertex="1">
+                    <mxGeometry height="225" width="700" x="400" y="175" as="geometry"/>
+                </mxCell>
+                <mxCell id="n12" parent="1" style="text;html=1;fontSize=10;fontColor=#555555;" value="[por cada alquiler]" vertex="1">
+                    <mxGeometry height="20" width="200" x="456" y="175" as="geometry"/>
+                </mxCell>
+                <mxCell id="n13" edge="1" parent="1" style="html=1;verticalAlign=bottom;fontSize=10;endArrow=block;endFill=1;" value="3: avisarVencimiento()">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="460" y="215" as="sourcePoint"/>
+                        <mxPoint x="645" y="215" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="n14" edge="1" parent="1" style="html=1;verticalAlign=bottom;fontSize=10;endArrow=block;endFill=1;" value="4: getTelefono()">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="645" y="250" as="sourcePoint"/>
+                        <mxPoint x="830" y="250" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="n15" edge="1" parent="1" style="html=1;verticalAlign=bottom;fontSize=10;endArrow=open;dashed=1;endFill=0;" value="telefono">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="830" y="272" as="sourcePoint"/>
+                        <mxPoint x="645" y="272" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="n16" edge="1" parent="1" style="html=1;verticalAlign=bottom;fontSize=10;endArrow=block;endFill=1;" value="5: getNombre()">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="645" y="305" as="sourcePoint"/>
+                        <mxPoint x="830" y="305" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="n17" edge="1" parent="1" style="html=1;verticalAlign=bottom;fontSize=10;endArrow=open;dashed=1;endFill=0;" value="nombre">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="830" y="327" as="sourcePoint"/>
+                        <mxPoint x="645" y="327" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="n18" edge="1" parent="1" style="html=1;verticalAlign=bottom;fontSize=10;endArrow=block;endFill=1;" value="6: mensaje(telefono, nombre, dias)">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="645" y="365" as="sourcePoint"/>
+                        <mxPoint x="1025" y="365" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="n19" edge="1" parent="1" style="html=1;verticalAlign=bottom;fontSize=10;endArrow=open;dashed=1;endFill=0;" value="cantidad de avisos">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="460" y="430" as="sourcePoint"/>
+                        <mxPoint x="265" y="430" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="n20" edge="1" parent="1" style="html=1;verticalAlign=bottom;fontSize=10;endArrow=open;dashed=1;endFill=0;" value="&quot;Se enviaron N avisos.&quot;">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="265" y="465" as="sourcePoint"/>
+                        <mxPoint x="90" y="465" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="n21" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=14;align=left;spacingLeft=6;fontSize=10;fillColor=#fff8e6;strokeColor=#c9a227;" value="canal es el mock que se inyecto al cargar el alquiler (MockWhatsApp, MockFacebook o MockInstagram). Se ejecuta el mensaje del objeto concreto: polimorfismo por comportamiento." vertex="1">
+                    <mxGeometry height="100" width="320" x="800" y="410" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>
